@@ -80,4 +80,15 @@ with tempfile.TemporaryDirectory() as temp:
     assert closure_output.stderr == "", closure_output.stderr
     count += 1
     print("C chapter 25 closures passed")
+    gc_binary = Path(temp) / "clox-chapter26"
+    subprocess.run(["cc", "-std=c99", "-O2", "-DCLOX_DEBUG_STRESS_GC",
+                    *map(str, sorted(source_dir.glob("*.c"))), "-lm", "-o",
+                    str(gc_binary)], check=True)
+    gc_output = subprocess.run(
+        [str(gc_binary), str(ROOT / "chapter 26/tests/gc.lox")],
+        capture_output=True, text=True, check=True)
+    assert gc_output.stdout == "captured\ndone\n", gc_output.stdout
+    assert gc_output.stderr == "", gc_output.stderr
+    count += 1
+    print("C chapter 26 garbage collection passed")
 print(count, "checks passed")

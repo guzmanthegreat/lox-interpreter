@@ -1,0 +1,24 @@
+fun makeGarbage(value) {
+  fun unused() {
+    return value;
+  }
+  return unused;
+}
+
+fun makeRetained() {
+  var message = "captured";
+  fun getMessage() {
+    return message;
+  }
+  return getMessage;
+}
+
+var retained = makeRetained();
+var i = 0;
+while (i < 1000) {
+  makeGarbage(i);
+  i = i + 1;
+}
+
+print retained();
+print "done";

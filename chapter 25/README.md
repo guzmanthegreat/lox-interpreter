@@ -37,4 +37,5 @@ outer middle
 ```
 
 The source tree is shared with the cumulative implementation so later fixes to
-the VM remain available to every documented stage.
+the VM remain available to every documented stage. Garbage-collection coverage
+for these closures is in `../chapter 26/`.

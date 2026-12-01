@@ -98,11 +98,13 @@ The numbered directories are implementation stages of the same project:
 | `chapter 22-23/` | Locals, control flow, and closures |
 | [`chapter 24/`](chapter%2024/README.md) | Calls, functions, recursion, and native functions |
 | [`chapter 25/`](chapter%2025/README.md) | Closures, captured locals, and upvalues |
+| [`chapter 26/`](chapter%2026/README.md) | Mark-sweep garbage collection |
 
 The latest cumulative C implementation is in `chapter 22-23/clox/`; the
 [Chapter 24 stage](chapter%2024/README.md) and
 [Chapter 25 stage](chapter%2025/README.md) contain focused documentation and
-tests against that shared source.
+tests against that shared source. The [Chapter 26 stage](chapter%2026/README.md)
+also includes a stress-GC build configuration.
 
 ## Testing
 
